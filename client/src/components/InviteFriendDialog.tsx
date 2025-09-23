@@ -65,7 +65,7 @@ export default function InviteFriendDialog({
     if (!goal) return;
 
     const progress = ((goal.currentAmount / goal.targetAmount) * 100).toFixed(1);
-    const message = `Check out my savings goal "${goal.title}" on SavingsTracker! I'm ${progress}% of the way to my target. ${shareableLink}`;
+    const message = `Check out my savings goal "${goal.title}" on Marcus : by DJ! I'm ${progress}% of the way to my target. ${shareableLink}`;
 
     if (platform === 'email') {
       window.open(`mailto:?subject=My Savings Goal - ${goal.title}&body=${encodeURIComponent(message)}`);

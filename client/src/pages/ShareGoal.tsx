@@ -69,7 +69,7 @@ export default function ShareGoal() {
             </p>
             <Button onClick={() => setLocation('/')} className="w-full" data-testid="button-back-home">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Go to SavingsTracker
+              Go to Marcus : by DJ
             </Button>
           </CardContent>
         </Card>
@@ -197,7 +197,7 @@ export default function ShareGoal() {
             <div className="space-y-2">
               <h3 className="font-semibold">Inspired by this goal?</h3>
               <p className="text-muted-foreground text-sm">
-                Start tracking your own savings goals with SavingsTracker
+                Start tracking your own savings goals with Marcus : by DJ
               </p>
             </div>
             <Button 
@@ -212,7 +212,7 @@ export default function ShareGoal() {
 
         {/* Footer */}
         <div className="text-center text-xs text-muted-foreground pt-4">
-          <p>Shared from SavingsTracker • Goal created {formatDate(goal.createdAt)}</p>
+          <p>Shared from Marcus : by DJ • Goal created {formatDate(goal.createdAt)}</p>
         </div>
       </div>
     </div>

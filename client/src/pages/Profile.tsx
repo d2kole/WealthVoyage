@@ -165,7 +165,7 @@ export default function Profile() {
                 <User className="w-8 h-8 text-primary" />
               </div>
               <div className="flex-1">
-                <h2 className="text-xl font-semibold" data-testid="text-profile-name">SavingsTracker User</h2>
+                <h2 className="text-xl font-semibold" data-testid="text-profile-name">Marcus : by DJ User</h2>
                 <p className="text-muted-foreground" data-testid="text-member-since">
                   Member since {new Date().toLocaleDateString()}
                 </p>
@@ -350,7 +350,7 @@ export default function Profile() {
         {/* App Info */}
         <Card className="bg-muted/50">
           <CardContent className="pt-6 text-center space-y-2">
-            <h3 className="font-semibold">SavingsTracker</h3>
+            <h3 className="font-semibold">Marcus : by DJ</h3>
             <p className="text-sm text-muted-foreground">
               Version 1.0.0 • Built with ❤️ for your financial goals
             </p>

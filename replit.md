@@ -1,6 +1,6 @@
 # Overview
 
-This is a mobile-first savings tracker application designed for young professionals. The app helps users set, track, and share multiple savings goals with friends for motivation and accountability. Built as a modern fintech-inspired web application, it provides an intuitive interface for managing personal financial objectives through goal cards, progress tracking, and social sharing features.
+Marcus : by DJ is a mobile-first savings tracker application designed for young professionals. The app helps users set, track, and share multiple savings goals with friends for motivation and accountability. Built as a modern fintech-inspired web application, it provides an intuitive interface for managing personal financial objectives through goal cards, progress tracking, and social sharing features.
 
 # User Preferences
 

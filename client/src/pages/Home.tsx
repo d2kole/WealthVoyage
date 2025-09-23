@@ -11,7 +11,7 @@ export default function Home() {
       {/* Header */}
       <div className="sticky top-0 z-20 bg-card border-b">
         <div className="flex items-center justify-between px-6 py-3">
-          <h1 className="text-lg font-semibold">SavingsTracker</h1>
+          <h1 className="text-lg font-semibold">Marcus : by DJ</h1>
           <div className="flex items-center gap-2">
             <ThemeToggle />
           </div>
