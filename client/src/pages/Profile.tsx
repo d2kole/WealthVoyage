@@ -21,6 +21,7 @@ import { goalStorage } from "@/lib/storage";
 import { Goal } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
+import marcusLogo from "@assets/marcuslogo_1758636845076.png";
 
 export default function Profile() {
   const [, setLocation] = useLocation();
@@ -350,7 +351,14 @@ export default function Profile() {
         {/* App Info */}
         <Card className="bg-muted/50">
           <CardContent className="pt-6 text-center space-y-2">
-            <h3 className="font-semibold">Marcus : by DJ</h3>
+            <div className="flex items-center justify-center gap-3">
+              <h3 className="font-semibold">Marcus : by DJ</h3>
+              <img 
+                src={marcusLogo} 
+                alt="Marcus : by DJ Logo" 
+                className="w-8 h-8 rounded-lg"
+              />
+            </div>
             <p className="text-sm text-muted-foreground">
               Version 1.0.0 • Built with ❤️ for your financial goals
             </p>
