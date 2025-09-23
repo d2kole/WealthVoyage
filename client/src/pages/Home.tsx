@@ -1,8 +1,11 @@
 import Dashboard from "@/components/Dashboard";
 import MobileNavigation from "@/components/MobileNavigation";
 import ThemeToggle from "@/components/ThemeToggle";
+import { useLocation } from "wouter";
 
 export default function Home() {
+  const [, setLocation] = useLocation();
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -19,7 +22,10 @@ export default function Home() {
       <Dashboard />
       
       {/* Mobile Navigation */}
-      <MobileNavigation currentPath="/" />
+      <MobileNavigation 
+        currentPath="/" 
+        onNavigate={(path) => setLocation(path)}
+      />
     </div>
   );
 }
