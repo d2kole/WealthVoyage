@@ -218,8 +218,7 @@ export default function Dashboard() {
           <InviteFriendDialog
             open={inviteDialogOpen}
             onOpenChange={setInviteDialogOpen}
-            goalTitle={selectedGoal.title}
-            shareableLink={`https://savingsapp.com/goal/${selectedGoal.id}`}
+            goal={selectedGoal}
           />
         </>
       )}
