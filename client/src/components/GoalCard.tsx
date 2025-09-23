@@ -54,15 +54,17 @@ export default function GoalCard({
             </div>
           </div>
           <Button 
-            variant="ghost" 
-            size="icon" 
+            variant="outline" 
+            size="sm" 
             onClick={(e) => {
               e.stopPropagation();
               onShare?.();
             }}
+            className="gap-1 text-xs"
             data-testid="button-share-goal"
           >
-            <Share2 className="w-4 h-4" />
+            <Share2 className="w-3 h-3" />
+            Share
           </Button>
         </div>
 
