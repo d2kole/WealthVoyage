@@ -146,7 +146,7 @@ export default function Profile() {
       {/* Header */}
       <div className="sticky top-0 z-20 bg-card border-b">
         <div className="flex items-center justify-between px-6 py-3">
-          <h1 className="text-lg font-semibold">Profile</h1>
+          <img src={marcusLogo} alt="Marcus : by DJ" className="h-8 w-8 rounded-lg" />
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <Button variant="ghost" size="icon" data-testid="button-settings">

@@ -13,6 +13,7 @@ import InviteFriendDialog from "@/components/InviteFriendDialog";
 import MobileNavigation from "@/components/MobileNavigation";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useLocation } from "wouter";
+import marcusLogo from "@assets/marcuslogo_1758636845076.png";
 
 export default function Goals() {
   const [, setLocation] = useLocation();
@@ -146,7 +147,7 @@ export default function Goals() {
       {/* Header */}
       <div className="sticky top-0 z-20 bg-card border-b">
         <div className="flex items-center justify-between px-6 py-3">
-          <h1 className="text-lg font-semibold">All Goals</h1>
+          <img src={marcusLogo} alt="Marcus : by DJ" className="h-8 w-8 rounded-lg" />
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <AddGoalDialog onAddGoal={handleAddGoal} />

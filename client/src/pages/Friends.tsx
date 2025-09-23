@@ -6,6 +6,7 @@ import { Users, UserPlus, Share2, Trophy, Target, Heart } from "lucide-react";
 import MobileNavigation from "@/components/MobileNavigation";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useLocation } from "wouter";
+import marcusLogo from "@assets/marcuslogo_1758636845076.png";
 
 // Mock friends data for demonstration (in a real app, this would come from an API)
 const mockFriends = [
@@ -64,7 +65,7 @@ export default function Friends() {
       {/* Header */}
       <div className="sticky top-0 z-20 bg-card border-b">
         <div className="flex items-center justify-between px-6 py-3">
-          <h1 className="text-lg font-semibold">Friends</h1>
+          <img src={marcusLogo} alt="Marcus : by DJ" className="h-8 w-8 rounded-lg" />
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <Button 
