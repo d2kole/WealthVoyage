@@ -97,7 +97,7 @@ export default function AddProgressDialog({
                 </div>
                 {willComplete && (
                   <div className="text-success text-sm font-medium flex items-center gap-1" data-testid="text-goal-complete">
-                    🎉 Goal will be completed!
+                    Goal will be completed!
                   </div>
                 )}
               </div>

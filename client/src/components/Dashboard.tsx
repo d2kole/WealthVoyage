@@ -1,52 +1,41 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Plus, TrendingUp, Target, DollarSign } from "lucide-react";
+import { Goal } from "@shared/schema";
+import { goalStorage } from "@/lib/storage";
 import GoalCard from "./GoalCard";
 import AddGoalDialog from "./AddGoalDialog";
 import AddProgressDialog from "./AddProgressDialog";
 import InviteFriendDialog from "./InviteFriendDialog";
-
-interface Goal {
-  id: string;
-  title: string;
-  category: string;
-  targetAmount: number;
-  currentAmount: number;
-  targetDate?: string;
-}
-
-// todo: remove mock functionality - replace with real data from backend
-const mockGoals: Goal[] = [
-  {
-    id: "1",
-    title: "Emergency Fund",
-    category: "General Savings",
-    targetAmount: 5000,
-    currentAmount: 3750,
-    targetDate: "2025-06-01",
-  },
-  {
-    id: "2", 
-    title: "Dream Vacation",
-    category: "Vacation",
-    targetAmount: 2500,
-    currentAmount: 650,
-    targetDate: "2025-12-01",
-  },
-  {
-    id: "3",
-    title: "New Car",
-    category: "Car Purchase", 
-    targetAmount: 15000,
-    currentAmount: 12000,
-  },
-];
+import { useToast } from "@/hooks/use-toast";
 
 export default function Dashboard() {
-  const [goals, setGoals] = useState<Goal[]>(mockGoals);
+  const [goals, setGoals] = useState<Goal[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
   const [progressDialogOpen, setProgressDialogOpen] = useState(false);
   const [inviteDialogOpen, setInviteDialogOpen] = useState(false);
+
+  // Load goals from localStorage on mount
+  useEffect(() => {
+    const loadGoals = async () => {
+      try {
+        const storedGoals = await goalStorage.getGoals();
+        setGoals(storedGoals);
+      } catch (error) {
+        console.error('Failed to load goals:', error);
+        toast({
+          title: "Error loading goals",
+          description: "Failed to load your saved goals",
+          variant: "destructive",
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadGoals();
+  }, [toast]);
 
   const totalSaved = goals.reduce((sum, goal) => sum + goal.currentAmount, 0);
   const totalTarget = goals.reduce((sum, goal) => sum + goal.targetAmount, 0);
@@ -60,23 +49,57 @@ export default function Dashboard() {
     }).format(amount);
   };
 
-  const handleAddGoal = (newGoal: Omit<Goal, 'id' | 'currentAmount'>) => {
-    const goal: Goal = {
-      ...newGoal,
-      id: Date.now().toString(),
-      currentAmount: 0,
-    };
-    setGoals([...goals, goal]);
-    console.log('New goal added:', goal);
+  const handleAddGoal = async (newGoalData: { title: string; category: string; targetAmount: number; targetDate?: string }) => {
+    try {
+      const newGoal = await goalStorage.createGoal(newGoalData);
+      setGoals(prev => [...prev, newGoal]);
+      toast({
+        title: "Goal created!",
+        description: `Your ${newGoal.title} goal has been created successfully`,
+      });
+    } catch (error) {
+      console.error('Failed to create goal:', error);
+      toast({
+        title: "Failed to create goal",
+        description: "There was an error creating your goal",
+        variant: "destructive",
+      });
+    }
   };
 
-  const handleAddProgress = (goalId: string, amount: number) => {
-    setGoals(goals.map(goal => 
-      goal.id === goalId 
-        ? { ...goal, currentAmount: goal.currentAmount + amount }
-        : goal
-    ));
-    console.log(`Added ${amount} to goal ${goalId}`);
+  const handleAddProgress = async (goalId: string, amount: number) => {
+    try {
+      const result = await goalStorage.addProgress({ goalId, amount });
+      setGoals(prev => prev.map(goal => 
+        goal.id === goalId ? result.goal : goal
+      ));
+      
+      // Show encouragement based on progress
+      const progressPercent = (result.goal.currentAmount / result.goal.targetAmount) * 100;
+      let message = `Added ${formatCurrency(amount)} to your goal!`;
+      
+      if (progressPercent >= 100) {
+        message = `Congratulations! You've completed your ${result.goal.title} goal!`;
+      } else if (progressPercent >= 75) {
+        message = `Amazing! You're ${progressPercent.toFixed(1)}% of the way to your goal!`;
+      } else if (progressPercent >= 50) {
+        message = `Great job! You've reached the halfway point!`;
+      } else if (progressPercent >= 25) {
+        message = `Keep it up! You're making great progress!`;
+      }
+
+      toast({
+        title: "Progress added!",
+        description: message,
+      });
+    } catch (error) {
+      console.error('Failed to add progress:', error);
+      toast({
+        title: "Failed to add progress",
+        description: "There was an error updating your goal",
+        variant: "destructive",
+      });
+    }
   };
 
   const handleGoalClick = (goalId: string) => {
